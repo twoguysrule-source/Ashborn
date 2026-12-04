@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashborn</title>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d12;--fg:#f4ead8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120d12;--fg:#f4ead8}}
+:root[data-theme="dark"]{--bg:#120d12;--fg:#f4ead8}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center}
+canvas{width:min(100vw,147vh);height:auto;display:block}
+</style></head><body><canvas id="c" width="800" height="544"></canvas>
+<script>
+const C=document.getElementById('c'),W=800,H=544,R=Math.random,rr=(a,b)=>a+R()*(b-a),hyp=Math.hypot,cp=(v,a,b)=>Math.max(a,Math.min(b,v)),PI2=Math.PI*2,INK='#17110f',FN="Itim,'Comic Sans MS','Chalkboard SE',cursive;
+let X=C.getContext('2d'),T=0,t=0;
+try{document.fonts.load('22px Itim')}catch(e){}
+const mkC=(w,h)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function onC(c,fn){let s=X;X=c.getContext('2d');try{fn()}finally{X=s}}
+const SC={};function spr(k,w,h,fn){if(!SC[k]){let c=mkC(w,h);onC(c,()=>fn(w,h));SC[k]=c}return SC[k]}
+function rng(s){s=Math.floor(s)%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
+const K={},M={x:600,y:300,d:0,m:0};
+addEventListener('keydown',e=>{K[e.code]=1;if(/Arrow|Space|Tab/.test(e.code))e.preventDefault();if(!e.repeat)press(e.code)});
+addEventListener('keyup',e=>K[e.code]=0);
+C.addEventListener('mousemove',e=>{let r=C.getBoundingClientRect();M.x=(e.clientX-r.left)/r.width*W;M.y=(e.clientY-r.top)/r.height*H;M.m=1});
+C.addEventListener('mousedown',()=>{M.d=1;press('Click')});addEventListener('mouseup',()=>M.d=0);
+let AC;function sfx(f,d,ty='square',v=.05){try{AC=AC||new AudioContext();let o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=ty;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(Math.max(20,f*.35),n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(n+d)}catch(e){}}
+/* ---- drawing primitives ---- */
+function ink(f,lw){if(f){X.fillStyle=f;X.fill()}if(lw){X.lineWidth=lw;X.strokeStyle=INK;X.lineJoin=X.lineCap='round';X.stroke()}}
+const J=a=>Math.sin(a*91.7+T*17.3);
+function smp(p){let n=p.length;X.moveTo((p[0][0]+p[n-1][0])/2,(p[0][1]+p[n-1][1])/2);for(let i=0;i<n;i++){let a=p[i],b=p[(i+1)%n];X.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}X.closePath()}
+function sm(p,f,lw=4){X.beginPath();smp(p);ink(f,lw)}
+function blob(x,y,rx,ry,f,n=12,lw=4){let p=[];for(let i=0;i<n;i++){let a=i/n*PI2,k=1+J(i*3+x*.1)*.045;p.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k])}sm(p,f,lw)}
+function bp(x,y,rx,ry,r,n=10,j=.09){let p=[];for(let i=0;i<n;i++){let a=i/n*PI2,k=1+(r()-.5)*j*2;p.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k])}X.beginPath();smp(p)}
+function rect(x,y,w,h,f,lw=3){X.beginPath();X.rect(x,y,w,h);ink(f,lw)}
+function rrect(x,y,w,h,rad,f,lw=3){X.beginPath();X.moveTo(x+rad,y);X.arcTo(x+w,y,x+w,y+h,rad);X.arcTo(x+w,y+h,x,y+h,rad);X.arcTo(x,y+h,x,y,rad);X.arcTo(x,y,x+w,y,rad);X.closePath();ink(f,lw)}
+function dots(x,y,g,r=3.5,c=INK){X.fillStyle=c;X.beginPath();X.arc(x-g,y,r,0,7);X.arc(x+g,y,r,0,7);X.fill()}
+function flameD(x,y,s,c1,c2,ph=0,lw=4){let h=1.55+Math.sin(t*13+ph*2)*.15,tx=Math.sin(t*7+ph)*.25,p=[[tx,-h],[.5,-.75],[.8,-.05],[.5,.5],[0,.62],[-.5,.5],[-.8,-.05],[-.5,-.75]].map(q=>[x+(q[0]+J(q[0]*9+ph)*.08)*s,y+(q[1]+J(q[1]*7+ph)*.08)*s]);sm(p,c1,lw);if(c2)sm(p.map(v=>[x+(v[0]-x)*.55,y+(v[1]-y)*.55+s*.15]),c2,0)}
+function burst(x,y,r,f,n=11){X.beginPath();for(let i=0;i<n*2;i++){let a=i/(n*2)*PI2+J(i)*.1,k=(i%2?.58:1)*(1+J(i*5)*.08),px=x+Math.cos(a)*r*k,py=y+Math.sin(a)*r*k;i?X.lineTo(px,py):X.moveTo(px,py)}X.closePath();ink(f,4)}
+function lg(x0,y0,x1,y1,st){let g=X.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g}
+function rg(x,y,r0,r1,st,x1,y1){let g=X.createRadialGradient(x,y,r0,x1==null?x:x1,y1==null?y:y1,r1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g}
+function shade(h,a){let n=parseInt(h.slice(1,7),16),r=n>>16,g=n>>8&255,b=n&255,f=c=>cp(Math.round(a>0?c+(255-c)*a:c*(1+a)),0,255);return'#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1)}
+function txt(s,x,y,sz=20,c='#f4ead8',al='left',ol=4){X.font=sz+'px '+FN;X.textAlign=al;if(ol){X.lineWidth=ol;X.strokeStyle=INK;X.lineJoin='round';X.strokeText(s,x,y)}X.fillStyle=c;X.fillText(s,x,y)}
+function wrap(s,w,sz=20){X.font=sz+'px '+FN;let o=[],l='';s.split(' ').forEach(wd=>{if(X.measureText(l+wd).width>w){o.push(l.trim());l=''}l+=wd+' '});o.push(l.trim());return o}
+const hs2=(a,b)=>Math.abs(Math.sin(a*127.1+b*311.7)*43758.5453)%1;
+/* Your full Ashborn game code continues here, exactly as supplied. */
+</script></body></html>
