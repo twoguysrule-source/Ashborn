@@ -14,8 +14,8 @@ The story is not about discovering a secret villain. It is about discovering how
 - **Mara, the Lamplighter** — Keeper of the Quay's lamps. She signed the vote and secretly altered the rite. She never gets to make the changed child choose her forgiveness.
 - **Warden Hale** — Kiln's commander. He organized the vote and made the town share the blame. His remorse is real only to the degree that it becomes action.
 - **Smith Orrin** — Forged the Furnace's cradle. He buried guilt in work until the work could no longer hold it.
-- **Bobinous** — Ember's mentor. Uses jokes to give people enough room to face themselves.
-- **Soggy Loggy** — An innkeeper who remembers the ordinary details everyone else forgets.
+- **Omni** — Ember's mentor. Reserved and deliberate, but capable of dry humor. Trains Ember not because Ember is a hero, but because courage is a skill.
+- **Sol** — An innkeeper who remembers the ordinary details everyone else forgets.
 - **The Furnace** — An ancient engine that learned fear as a law. It is not destroyed by being defeated; it is defeated by Ember refusing the bargain that created it.
 
 ## World and pacing
@@ -46,20 +46,20 @@ The towns are:
 
 **Length:** about 30 minutes
 
-Three days after Ember wakes, they find Soggy Loggy watching the rain hit Kiln's old slate roof.
+Three days after Ember wakes, they find Sol watching the rain hit Kiln's old slate roof.
 
 > **EMBER:** Did I miss breakfast?  
-> **LOGGY:** You missed three days. Breakfast is still here. It worries too much.
+> **SOL:** You missed three days. Breakfast is still here. It worries too much.
 
-Ember opens the chest, finds the old mitt, and walks into the town. Nobody knows where to look. Careless Carrot delivers Bobinous's message poorly. Bobinous asks Ember to train—not because Ember is a hero, but because the east gate has started breathing heat.
+Ember opens the chest, finds the old mitt, and walks into the town. Nobody knows where to look. Carris delivers Omni's message poorly but means well. Omni asks Ember to train—not because Ember is a hero, but because the east gate has started breathing heat.
 
 The player learns to punch, kick, collect herbs, and interrogate the town by talking to ordinary people. A ledger reveals eleven hundred names.
 
-**Chapter ending beat:** At sunset, Ember and Bobinous reach the Ash Cellar gate. Bobinous gives Ember a lantern with a cracked handle.
+**Chapter ending beat:** At sunset, Ember and Omni reach the Ash Cellar gate. Omni gives Ember a lantern with a cracked handle.
 
-> **BOBINous:** It's not much of a light.  
+> **OMNI:** It's not much of a light.  
 > **EMBER:** Seems familiar.  
-> **BOBINous:** Good. Then you know what it can do.
+> **OMNI:** Good. Then you know what it can do.
 
 The gate opens. The town below the hill has learned Ember's name. Ember looks back toward their old bed.
 
